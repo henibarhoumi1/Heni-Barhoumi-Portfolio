@@ -1170,6 +1170,83 @@ html:not(.js) .bar__place {
   }
 }
 
+/* The Write form: label above, a hairline to write on, typed words in the reading face. */
+.contact__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem var(--gap);
+  max-width: 44rem;
+}
+
+.contact__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.contact__form input,
+.contact__form select,
+.contact__form textarea {
+  font: 400 var(--read) / 1.42 var(--grotesk);
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #000;
+  border-radius: 0;
+  padding: 0.3em 0;
+  width: 100%;
+  text-transform: none;
+}
+
+.contact__form textarea {
+  resize: vertical;
+}
+
+.contact__form select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.contact__form :focus-visible {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.contact__wide {
+  grid-column: 1 / -1;
+}
+
+.contact__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact__form button {
+  font: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0.6em 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.contact__form button:disabled {
+  opacity: 0.4;
+}
+
+@media (min-width: 1100px) {
+  .contact__form {
+    grid-column: 2 / span 4;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ------------------------------------------------------------------- 404 */
 
 .missing {

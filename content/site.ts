@@ -13,6 +13,11 @@ export const site: Site = {
     instagram: { handle: '@henibarhoumi_', href: 'https://www.instagram.com/henibarhoumi_/' },
     action: 'Discuss a project',
     invite: 'Campaigns, films, creative direction, photography commissions and production collaborations.',
+    inquiry: {
+      url: 'https://fbkocnopyalltlluddvv.supabase.co',
+      key: 'sb_publishable_nVkIPEP8Haoei4KHD1YHdQ_MSPKSSN9',
+      kinds: ['Campaign', 'Film', 'Creative direction', 'Photography', 'Production', 'Something else'],
+    },
   },
   about: {
     paragraphs: [
