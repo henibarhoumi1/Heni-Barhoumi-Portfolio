@@ -20,6 +20,22 @@ export function renderContact(ctx: BuildContext): string {
     )
     .join('');
 
+  const q = site.contact.inquiry;
+  const form = q
+    ? `<p class="contact__label">(Write)</p>
+  <form class="contact__form" data-inquiry data-url="${esc(q.url)}" data-key="${esc(q.key)}" novalidate>
+    <label><span>(Name)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+    <label><span>(Email)</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label><span>(Phone, optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label><span>(Kind of work)</span><select name="kind">${q.kinds.map((k) => `<option>${esc(k)}</option>`).join('')}</select></label>
+    <label><span>(Budget, optional)</span><input name="budget" maxlength="80"></label>
+    <label class="contact__wide"><span>(Project)</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+    <label class="contact__trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="contact__wide contact__send"><button type="submit">(Send)</button> <span class="contact__status" role="status" aria-live="polite"></span></p>
+    <noscript><p class="contact__wide">The form needs JavaScript. Email works just as well.</p></noscript>
+  </form>`
+    : '';
+
   const main = `<main id="main" class="contact">
 <h1 class="sr">Contact</h1>
 <div class="contact__cols">
@@ -34,6 +50,7 @@ export function renderContact(ctx: BuildContext): string {
   <p>${esc(site.location)}<br><span class="nowrap">${localTime(ctx)} local time</span></p>
   <p class="contact__label">(Work)</p>
   <p class="contact__invite">${esc(site.contact.invite)}</p>
+  ${form}
 </div>
 <ul class="contact__row">${row}</ul>
 </main>`;

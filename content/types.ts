@@ -127,6 +127,12 @@ export interface Site {
     action: string;
     /** One sentence on the work Heni takes on, shown on the Contact page. */
     invite: string;
+    /**
+     * The "Write" form on Contact. Messages go straight to Heni's back office (HQ) as leads. `url` and `key`
+     * are HQ's public Supabase address and publishable key: safe to ship, they can only add one inquiry.
+     * Leave it out to hide the form.
+     */
+    inquiry?: { url: string; key: string; kinds: string[] };
   };
   about: {
     /** First person, in Heni's own words. */
